@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>для тебя — прости меня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #140c11;
+      --card-bg: rgba(255, 250, 251, 0.96);
+      --accent: #b83b5e;
+      --accent-soft: #f3d1dc;
+      --text-dark: #2c1e24;
+      --text-muted: #6f545e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #2e1522 0%, #140c11 65%, #0d070a 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      background: rgba(243, 182, 200, 0.35);
+      border-radius: 50%;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) scale(0.4); opacity: 0; }
+    }
+
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-tag {
+      color: #f3d1dc;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      opacity: 0.85;
+    }
+
+    .intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .intro-sub {
+      color: #d8bfc7;
+      max-width: 460px;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 34px;
+      font-weight: 300;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #c94b6f, #9c2b4c);
+      color: #fff;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(184, 59, 94, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 38px rgba(184, 59, 94, 0.6);
+    }
+
+    .main-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 18px 80px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      display: none;
+    }
+
+    .main-wrapper.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 50px 36px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #e5b3c4, #b83b5e, #e5b3c4);
+    }
+
+    .heart-pulse {
+      text-align: center;
+      font-size: 38px;
+      margin-bottom: 12px;
+      animation: beat 1.8s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.18); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      60% { transform: scale(1); }
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 5vw, 3.2rem);
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 36px;
+      letter-spacing: 0.5px;
+    }
+
+    .letter {
+      background: #fff;
+      border: 1px solid #f0dbe2;
+      border-radius: 18px;
+      padding: 34px 32px;
+      margin-bottom: 48px;
+      box-shadow: 0 8px 24px rgba(184, 59, 94, 0.06);
+      position: relative;
+    }
+
+    .letter p {
+      font-size: 1.02rem;
+      line-height: 1.9;
+      color: #3a272f;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    .letter p:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .letter-greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      color: var(--accent);
+      font-style: italic;
+      margin-bottom: 14px !important;
+    }
+
+    .signature {
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 28px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(44, 30, 36, 0.12);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.2deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1deg); }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02);
+      box-shadow: 0 18px 36px rgba(184, 59, 94, 0.18);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: #5c3d48;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .question-box {
+      text-align: center;
+      padding-top: 34px;
+      border-top: 1px solid #eed6de;
+    }
+
+    .question-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    #hintText {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      min-height: 24px;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-choice {
+      border: none;
+      padding: 14px 36px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #c94b6f, #9c2b4c);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(184, 59, 94, 0.35);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 30px rgba(184, 59, 94, 0.5);
+    }
+
+    #noBtn {
+      background: #f5e6eb;
+      color: #6f545e;
+    }
+
+    #noBtn:hover {
+      background: #ebd3db;
+    }
+
+    #result {
+      display: none;
+      margin-top: 28px;
+      padding: 24px;
+      background: #fff3f6;
+      border: 1px solid #f0c9d5;
+      border-radius: 16px;
+      color: var(--accent);
+      animation: fadeIn 0.6s ease;
+    }
+
+    #result h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    #result p {
+      color: #5c3d48;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 7, 11, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 24px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-card { padding: 36px 20px; }
+      .letter { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particles"></div>
+
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-tag">Только для тебя</div>
+    <h1 class="intro-title">У меня есть кое-что<br>очень важное...</h1>
+    <p class="intro-sub">
+      Я не хочу просто написать сообщение. Я хочу, чтобы ты прочитала это спокойно и почувствовала, как сильно ты мне дорога.
+    </p>
+    <button class="open-btn" id="openBtn">Открыть письмо</button>
+  </div>
+
+  <div class="main-wrapper" id="mainWrapper">
+    <div class="hero-card">
+      <div class="heart-pulse">❤️</div>
+      <h1>Прости меня</h1>
+      <p class="subtitle">Словами не передать, как сильно я жалею о своей ошибке</p>
+
+      <div class="letter">
+        <p class="letter-greeting">Моя родная,</p>
+        <p>
+          Я долго думал о том, что произошло, и с каждой минутой мне всё тяжелее осознавать,
+          что именно я стал причиной твоей обиды и грусти. Я был неправ. Мне нет оправданий,
+          и я не пытаюсь переложить вину — я полностью признаю свою ошибку.
+        </p>
+        <p>
+          Самое важное для меня в этой жизни — твоё спокойствие, твоя улыбка и то тепло,
+          которое есть между нами. Мне искренне больно от мысли, что я мог подорвать твоё доверие
+          или заставить тебя усомниться в моих чувствах.
+        </p>
+        <p>
+          Я не прошу забыть всё за одну секунду. Я просто прошу тебя дать мне возможность
+          исправить это поступками, а не только словами. Обещаю быть внимательнее, терпеливее
+          и беречь тебя так, как ты этого заслуживаешь.
+        </p>
+        <div class="signature">С любовью и искренним раскаянием ❤️</div>
+      </div>
+
+      <h2 class="section-title">Наши моменты</h2>
+      <p class="section-sub">Нажми на фото, чтобы открыть его ближе</p>
+
+      <div class="gallery">
+        <div class="polaroid" onclick="openLightbox('foto1.jpg')">
+          <img src="foto1.jpg" alt="Наш момент">
+          <div class="polaroid-caption">День, который я берегу в сердце</div>
+        </div>
+        <div class="polaroid" onclick="openLightbox('foto2.jpg')">
+          <img src="foto2.jpg" alt="Твоя улыбка">
+          <div class="polaroid-caption">Твоя улыбка — мой любимый свет</div>
+        </div>
+        <div class="polaroid" onclick="openLightbox('foto3.jpg')">
+          <img src="foto3.jpg" alt="Мы">
+          <div class="polaroid-caption">Спасибо, что ты есть у меня</div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <h2>Ты дашь мне ещё один шанс?</h2>
+        <p id="hintText"></p>
+        <div class="buttons">
+          <button class="btn-choice" id="yesBtn">Да, прощаю ❤️</button>
+          <button class="btn-choice" id="noBtn">Пока нет</button>
+        </div>
+        <div id="result">
+          <h3>Спасибо тебе, любимая ❤️</h3>
+          <p>Я сделаю всё, чтобы ты никогда не пожалела об этом решении. Я очень тебя люблю.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Foto">
+  </div>
+
+  <script>
+    const FORMSPREE_URL = "https://formspree.io/f/mgaynvvg";
+
+    function sendNotification(answer, detail) {
+      fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          cevap: answer,
+          detay: detail,
+          tarih: new Date().toLocaleString("tr-TR")
+        })
+      }).catch(() => {});
+    }
+
+    // Arka plan ışık parçacıkları
+    const particles = document.getElementById('particles');
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 6 + 3;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (Math.random() * 8 + 7) + 's';
+      p.style.animationDelay = (Math.random() * 6) + 's';
+      particles.appendChild(p);
+    }
+
+    // Mektubu Aç
+    const openBtn = document.getElementById('openBtn');
+    const introScreen = document.getElementById('introScreen');
+    const mainWrapper = document.getElementById('mainWrapper');
+
+    openBtn.addEventListener('click', () => {
+      introScreen.classList.add('hidden');
+      mainWrapper.style.display = 'block';
+      setTimeout(() => {
+        mainWrapper.classList.add('visible');
+      }, 50);
+    });
+
+    // Fotoğraf büyütme
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // Evet / Hayır etkileşimi
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const hintText = document.getElementById('hintText');
+    const result = document.getElementById('result');
+
+    const messages = [
+      'Я понимаю, тебе нужно время… но подумай ещё раз.',
+      'Я правда очень сожалею и скучаю по твоей улыбке.',
+      'Обещаю, что больше не подведу тебя.',
+      'Пожалуйста, дай мне шанс всё исправить ❤️'
+    ];
+    let noCount = 0;
+
+    noBtn.addEventListener('click', () => {
+      const msg = messages[noCount % messages.length];
+      hintText.innerText = msg;
+      noCount++;
+      const scale = Math.min(1 + noCount * 0.08, 1.38);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      sendNotification("Пока нет (Hayır)", `${noCount}. kez 'Hayır' butonuna bastı.`);
+    });
+
+    yesBtn.addEventListener('click', () => {
+      result.style.display = 'block';
+      noBtn.style.display = 'none';
+      hintText.innerText = '';
+
+      sendNotification("Да, прощаю (Evet) ❤️", `Toplam ${noCount} kez 'Hayır' dedikten sonra affetti.`);
+
+      for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 90);
+      }
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4500);
+    }
+  </script>
+
+</body>
+</html>
